@@ -8,7 +8,7 @@
   <title>Időceruza – Látható idő, nyugodtabb váltások</title>
   <link rel="stylesheet" href="landing.css">
   <script defer src="js/download-config.js"></script>
-  <script defer src="js/landing.js"></script>
+  <script defer src="js/pencil.js"></script><script defer src="js/landing.js"></script>
 </head>
 <body>
   <header class="site-header"><a class="wordmark" href="index.html">Időceruza<span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span></a><a href="#hasznalat" class="quiet-link">Hogyan használjam?</a></header>
@@ -23,51 +23,7 @@
         <div id="windows-download" hidden><a id="windows-download-link" class="button secondary">Windows-telepítő letöltése</a><p class="small-note" id="windows-version"></p></div>
       </div>
       <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 480 500" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="wood-left" x2="1" y2=".12"><stop stop-color="#b7824e"/><stop offset=".48" stop-color="#e4c69c"/><stop offset="1" stop-color="#f1dfbf"/></linearGradient>
-            <linearGradient id="wood-right" x2=".9" y2=".15"><stop stop-color="#c39667"/><stop offset="1" stop-color="#ae7950"/></linearGradient>
-            <linearGradient id="green-face" x2="1" y2="0"><stop stop-color="#356346"/><stop offset=".44" stop-color="#58785b"/><stop offset="1" stop-color="#304e3a"/></linearGradient>
-            <linearGradient id="brown-face" x2="1" y2="0"><stop stop-color="#66472f"/><stop offset=".44" stop-color="#8d6948"/><stop offset="1" stop-color="#503a2a"/></linearGradient>
-            <linearGradient id="red-face" x2="1" y2="0"><stop stop-color="#a4473d"/><stop offset=".44" stop-color="#cb6a58"/><stop offset="1" stop-color="#903d37"/></linearGradient>
-            <filter id="pencil-shadow" x="-.45" y="-.08" width="1.9" height="1.2" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="5"/></filter>
-            <g id="wood-tip">
-              <path d="M0 94 27 9Q29 4 32 10L63 94 43 103 21 99Z" fill="url(#wood-left)"/>
-              <path d="M27 9Q29 4 32 10L63 94 45 100Z" fill="url(#wood-right)" opacity=".8"/>
-              <path d="m28 11 4 43-7 39-4 6-7-3Z" fill="#f1dfbf" opacity=".35"/>
-              <g fill="none" stroke="#966b45" stroke-linecap="round" opacity=".34">
-                <path d="m26 25-16 60" stroke-width=".8"/><path d="m31 31 16 54" stroke-width=".7"/><path d="m22 48-5 25" stroke-width=".6"/><path d="m36 51 9 31" stroke-width=".5"/>
-              </g>
-              <path d="m28 11 1 36 4 0 1-36Q31 5 28 11Z" fill="currentColor"/>
-              <path d="m29 15 1 30" stroke="#f7edda" stroke-opacity=".3" stroke-width="1"/>
-            </g>
-            <g id="pencil-shape">
-              <path d="M9 96 24 83H50L65 96V408Q37 416 9 408Z" fill="currentColor"/>
-              <path d="M9 96 24 83H50L65 96 50 105H24Z" fill="#183324" opacity=".16"/>
-              <path d="M9 96 24 105V407Q17 410 9 408Z" fill="#f7eedc" opacity=".1"/>
-              <path d="M50 105 65 96V408Q58 410 50 407Z" fill="#17251a" opacity=".25"/>
-              <path d="M24 105V409M50 105V407" fill="none" stroke="#efe5d4" stroke-opacity=".2" stroke-width="1.2"/>
-              <path d="M13 120V393" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
-              <path d="M59 111V397" fill="none" stroke="#182219" stroke-opacity=".17" stroke-width="1.3"/>
-              <path d="M10 397Q37 405 64 397V408Q37 416 10 408Z" fill="#1e2d22" opacity=".14"/>
-              <path d="M13 399Q37 406 61 399" fill="none" stroke="#efe5d4" stroke-opacity=".24" stroke-width="1"/>
-              <path d="M24 105V407" fill="none" stroke="#fff" stroke-opacity=".09" stroke-width="4"/>
-            </g>
-            <g id="pencil">
-              <ellipse cx="39" cy="419" rx="25" ry="5" fill="#253027" opacity=".17" filter="url(#pencil-shadow)"/>
-              <use href="#pencil-shape"/>
-              <use href="#wood-tip"/>
-            </g>
-          </defs>
-          <g transform="translate(0 1)">
-            <use href="#pencil" transform="translate(20 30)" style="color:#496d51"/>
-            <use href="#pencil" transform="translate(82 43)" style="color:#557858"/>
-            <use href="#pencil" transform="translate(144 25)" style="color:#42664a"/>
-            <use href="#pencil" transform="translate(230 38)" style="color:#795a3c"/>
-            <use href="#pencil" transform="translate(292 27)" style="color:#896747"/>
-            <use href="#pencil" transform="translate(374 35)" style="color:#bb594e"/>
-          </g>
-        </svg>
+        <div id="landing-pencils" role="img" aria-label="Három zöld, két barna és egy piros, természetes anyaghatású ceruza"></div>
         <p>Az idő múlik. A ceruzák helye megmarad.</p>
       </div>
     </section>

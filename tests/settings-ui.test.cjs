@@ -21,6 +21,8 @@ function app(saved={}){
   const context={document,window:new Element(),Date:Clock,Intl,navigator:{},localStorage:{getItem:k=>memory.get(k)||null,setItem:(k,v)=>memory.set(k,v)},setInterval:fn=>{tick=fn;},TimePencil:require('../js/timer.js')};
   vm.runInNewContext(fs.readFileSync('js/timer.js','utf8'),context);
   context.TimePencil=context.window.TimePencil;
+  vm.runInNewContext(fs.readFileSync('js/pencil.js','utf8'),context);
+  context.IdoceruzaPencil=context.window.IdoceruzaPencil;
   vm.runInNewContext(fs.readFileSync('js/app.js','utf8'),context);
   return {ids,presets,memory,advance:ms=>{now+=ms;tick();},input:(id,value,event='input')=>{ids[id].value=String(value);ids[id].fire(event);}};
 }

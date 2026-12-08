@@ -4,7 +4,6 @@
   const presets = { 10: 10, 15: 10, 20: 10, 30: 12, 45: 9, 60: 12 };
   const { settings, migrateSettings, removedPencils } = TimePencil;
   const colors = ['green', 'brown', 'red'];
-  const fills = ['#14813c', '#80502b', '#d73737'];
   const messages = ['Még van idő új tevékenységbe kezdeni.', 'Nyugodtan befejezheted a jelenlegi tevékenységet.', 'Hamarosan vége, készülj a váltásra.'];
   const storageKey = 'idoceruza.settings.v2', viewKey = 'idoceruza.view.v1';
   const load = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
@@ -44,58 +43,11 @@
     $('brown').max = total - red; $('red').max = total - brown;
   }
   function persist() { try { localStorage.setItem(storageKey, JSON.stringify(config)); localStorage.setItem(viewKey, JSON.stringify(view)); } catch { $('notice').textContent = 'A beállítások helyi mentése nem érhető el.'; } }
-  // Every inline SVG owns uniquely named paint servers, even after a preview rebuild.
-  let pencilDrawingId = 0;
-  function pencilSvg(colorIndex, shape) {
-    const id = `pencil-${++pencilDrawingId}`;
-    const marker = shape ? ["<circle cx='50' cy='387' r='19'/>","<rect x='32' y='369' width='36' height='36'/>","<path d='M50 365 72 405H28Z'/>"][colorIndex] : '';
-    return `<svg class="pencil" viewBox="0 0 100 800" preserveAspectRatio="none" aria-hidden="true" style="color:${fills[colorIndex]}">
-      <defs>
-        <linearGradient id="${id}-wood" x1="0" x2="1" y1="0" y2="0">
-          <stop stop-color="#b9804c"/><stop offset=".32" stop-color="#e8c89b"/><stop offset=".63" stop-color="#f1d8b2"/><stop offset="1" stop-color="#bb8959"/>
-        </linearGradient>
-        <linearGradient id="${id}-light" x1="0" x2="1" y1="0" y2="0">
-          <stop stop-color="#fff" stop-opacity=".03"/><stop offset=".28" stop-color="#fff" stop-opacity=".23"/><stop offset=".55" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-        </linearGradient>
-        <linearGradient id="${id}-shade" x1="0" x2="1" y1="0" y2="0">
-          <stop stop-color="#102015" stop-opacity="0"/><stop offset="1" stop-color="#102015" stop-opacity=".30"/>
-        </linearGradient>
-        <linearGradient id="${id}-end" x1="0" x2="0" y1="0" y2="1">
-          <stop stop-color="#14251a" stop-opacity="0"/><stop offset="1" stop-color="#14251a" stop-opacity=".27"/>
-        </linearGradient>
-        <path id="${id}-body" d="M4 108Q17 115 29 99Q50 112 71 99Q83 115 96 108V778Q96 785 88 788Q50 798 12 788Q4 785 4 778Z"/>
-        <clipPath id="${id}-clip"><use href="#${id}-body"/></clipPath>
-      </defs>
-      <!-- The sharpened wood has three gently different planes. -->
-      <path fill="url(#${id}-wood)" d="M50 3 96 108Q83 115 71 99Q50 112 29 99Q17 115 4 108Z"/>
-      <path fill="#fff" opacity=".13" d="M50 3 29 99Q50 112 71 99Z"/>
-      <path fill="#80502b" opacity=".17" d="M50 3 71 99Q83 115 96 108Z"/>
-      <g fill="none" stroke="#92643c" stroke-width=".65" opacity=".22">
-        <path d="M42 35 19 103M45 47 36 99M55 44 61 100M62 50 83 105"/>
-      </g>
-      <!-- Coloured core, with a small facet rather than a black graphite tip. -->
-      <path fill="currentColor" d="M50 3 62 30Q50 34 38 30Z"/>
-      <path fill="#fff" opacity=".19" d="M50 3 48 32 38 30Z"/>
-      <path fill="#122219" opacity=".22" d="M50 3 62 30 55 32Z"/>
-      <use href="#${id}-body" fill="currentColor"/>
-      <g clip-path="url(#${id}-clip)">
-        <!-- Three lacquered faces of the hexagonal barrel. -->
-        <path fill="#fff" opacity=".13" d="M4 94H29V794H4Z"/>
-        <path fill="#112217" opacity=".18" d="M71 94H96V794H71Z"/>
-        <use href="#${id}-body" fill="url(#${id}-light)"/>
-        <use href="#${id}-body" fill="url(#${id}-shade)"/>
-        <path stroke="#fff" stroke-opacity=".25" stroke-width="1" d="M29 104V781"/>
-        <path stroke="#122219" stroke-opacity=".12" stroke-width="1" d="M71 104V783"/>
-        <path fill="url(#${id}-end)" d="M4 763H96V799H4Z"/>
-        <path fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="1.3" d="M8 778Q50 793 92 778"/>
-      </g>
-      ${marker ? `<g fill="white" stroke="#17231e" stroke-width="3">${marker}</g>` : ''}
-    </svg>`;
-  }
+  const pencilSvg = (colorIndex, shape) => IdoceruzaPencil.svg(colorIndex, shape);
   function buildPencils(counts = config.counts) {
     shownCounts = counts; const fragment = document.createDocumentFragment();
     const tracks = []; let column = 0;
-    counts.forEach((count, i) => { if (count && column) { tracks.push('minmax(0, .35fr)'); column++; } for (let n = 0; n < count; n++) { const cell = document.createElement('div'); cell.className = 'pencil-cell'; tracks.push('minmax(0, 1fr)'); cell.style.gridColumn = String(++column); cell.innerHTML = pencilSvg(i, view.shapes); fragment.append(cell); } });
+    counts.forEach((count, i) => { if (count && column) { tracks.push('minmax(0, .7fr)'); column++; } for (let n = 0; n < count; n++) { const cell = document.createElement('div'); cell.className = 'pencil-cell'; tracks.push('minmax(0, 1fr)'); cell.style.gridColumn = String(++column); cell.innerHTML = pencilSvg(i, view.shapes); fragment.append(cell); } });
     $('pencils').style.gridTemplateColumns = tracks.join(' '); $('pencils').replaceChildren(fragment); $('pencils').style.setProperty('--count', totalCount({counts})); lastRemoved = -1;
     $('size-warning').hidden = totalCount({counts}) <= 16;
   }

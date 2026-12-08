@@ -1,4 +1,6 @@
 (() => {
+  const art = document.getElementById('landing-pencils');
+  if (art) art.innerHTML = [0, 0, 0, 1, 1, 2].map(i => `<span>${IdoceruzaPencil.svg(i)}</span>`).join('');
   'use strict';
   const release = window.IdoceruzaDownload;
   if (!release || typeof release.url !== 'string' || typeof release.version !== 'string') return;
