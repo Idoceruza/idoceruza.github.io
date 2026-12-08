@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Időceruza: nyugodt, vizuális időjelző tantermi használatra. Magyar nyelven, regisztráció nélkül, offline is.">
+  <meta name="theme-color" content="#f6f7f3">
+  <title>Időceruza – Látható idő, nyugodtabb váltások</title>
+  <link rel="stylesheet" href="landing.css">
+  <script defer src="js/download-config.js"></script>
+  <script defer src="js/landing.js"></script>
+</head>
+<body>
+  <header class="site-header"><a class="wordmark" href="index.html">Időceruza<span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span></a><a href="#hasznalat" class="quiet-link">Hogyan használjam?</a></header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Vizuális időjelző a tanterembe</p>
+        <h1 id="hero-title">Látható idő.<br>Nyugodtabb váltások.</h1>
+        <p class="lead">A színes ceruzák megmutatják, mennyi idő maradt. Egyszerű kapaszkodó a tevékenységekhez, a befejezéshez és ahhoz, ami ezután következik.</p>
+        <a class="button primary" href="app.html">Alkalmazás megnyitása</a>
+        <p class="small-note">Ingyenes · Magyar nyelvű · Regisztráció nélkül</p>
+        <div id="windows-download" hidden><a id="windows-download-link" class="button secondary">Windows-telepítő letöltése</a><p class="small-note" id="windows-version"></p></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 480 500" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lacquer" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".2"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#14251a" stop-opacity=".24"/></linearGradient>
+            <linearGradient id="wood" x2="1" y2="0"><stop stop-color="#c79762"/><stop offset=".5" stop-color="#f1d8b2"/><stop offset="1" stop-color="#bd8954"/></linearGradient>
+            <g id="pencil">
+              <path d="M0 72 26 5 52 72Z" fill="url(#wood)"/>
+              <path d="m26 5 8 20H18Z" fill="currentColor"/>
+              <path d="M0 72Q7 78 14 69Q26 77 38 69Q45 78 52 72V405Q26 417 0 405Z" fill="currentColor"/>
+              <path d="M0 72Q7 78 14 69Q26 77 38 69Q45 78 52 72V405Q26 417 0 405Z" fill="url(#lacquer)"/>
+              <path d="M14 78V404M38 78V404" stroke="#fff" stroke-opacity=".12"/>
+            </g>
+          </defs>
+          <use href="#pencil" transform="translate(24 42)" style="color:#14813c"/>
+          <use href="#pencil" transform="translate(88 42)" style="color:#14813c"/>
+          <use href="#pencil" transform="translate(152 42)" style="color:#14813c"/>
+          <use href="#pencil" transform="translate(236 42)" style="color:#80502b"/>
+          <use href="#pencil" transform="translate(300 42)" style="color:#80502b"/>
+          <use href="#pencil" transform="translate(384 42)" style="color:#d73737"/>
+        </svg>
+        <p>Az idő múlik. A ceruzák helye megmarad.</p>
+      </div>
+    </section>
+    <section class="intro" aria-labelledby="intro-title"><p class="eyebrow">Tájékozódás, a saját tempónkban</p><h2 id="intro-title">Az idő akkor is érthető,<br>ha az órát még tanuljuk.</h2><p>Az Időceruza általános iskolás gyermekek számára készült. Segítheti az önálló időgazdálkodást és a tevékenységváltások kiszámíthatóságát, különösen autista, ADHD-s vagy az órát még nem ismerő gyermekeknél. Közös tájékozódási eszköz: nem sürget, és nem jutalmaz.</p></section>
+    <section class="color-guide" aria-label="A három szín jelentése">
+      <article><span class="color-line green"></span><h3>Zöld</h3><p>Még van idő új tevékenységbe kezdeni.</p></article>
+      <article><span class="color-line brown"></span><h3>Barna</h3><p>Nyugodtan befejezheted, amit most csinálsz.</p></article>
+      <article><span class="color-line red"></span><h3>Piros</h3><p>Közeledik a váltás. Felkészülhetsz a következő tevékenységre.</p></article>
+    </section>
+    <section id="hasznalat" class="how-to" aria-labelledby="how-title"><div><p class="eyebrow">Használat néhány lépésben</p><h2 id="how-title">Beállítod.<br>A gyerekek követhetik.</h2><p>Minden ceruza ugyanannyi időt jelent. Balról jobbra tűnnek el, a többi ceruza a helyén marad.</p></div><ol><li><h3>Nyisd meg az alkalmazást.</h3><p>Fordítsd a laptop kijelzőjét a gyermekek felé. A beállításokat a bal alsó fogaskerékkel nyithatod meg.</p></li><li><h3>Válassz időt és ceruzaszámot.</h3><p>Használj gyorsbeállítást, vagy add meg a teljes időt. A színelosztás automatikus vagy egyéni lehet.</p></li><li><h3>Indítsd el, és beszéljétek meg a színeket.</h3><p>Az Indítás bezárja a panelt. Szüneteltetni és újrakezdeni ugyanitt tudsz. Először rövid, tét nélküli tevékenységgel próbáljátok ki.</p></li></ol></section>
+    <section class="offline"><h2>A tanteremben, internet nélkül is.</h2><p>A teljes projektmappát letöltve az <strong>app.html</strong> fájlt helyben is megnyithatod. Az alkalmazás nem küld használati adatokat, nincs benne reklám vagy követőkód. A beállítások a böngésződben maradnak.</p><p class="small-note">A képernyő ébren tartása és a teljes képernyő böngészőfüggő. A távoli olvashatóságot a saját tanteremben próbáld ki.</p><a class="button primary" href="app.html">Alkalmazás megnyitása</a></section>
+  </main>
+  <footer><span>Időceruza</span><p>Egy kis segítség az idő megértéséhez.</p><a href="README.md">Részletes útmutató</a></footer>
+</body>
+</html>
